@@ -1,0 +1,3 @@
+# Copie para .cargo/config.toml se desejar compilar fora da pasta do projeto (ex.: NAS):
+[build]
+target-dir = "C:/cargo-target/riva-bridge"

@@ -1,0 +1,44 @@
+name: RivaBridge CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  test-and-cross:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: >
+            wasm32-unknown-unknown
+            riscv64gc-unknown-linux-musl
+            aarch64-unknown-linux-musl
+            armv7-unknown-linux-musleabihf
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Testes do workspace
+        run: cargo test --workspace
+
+      - name: Clippy sem avisos
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Build CLI release
+        run: cargo build -p bridge-cli --release
+
+      - name: Cross-check bridge-core (WASM, RISC-V 64, ARM64, ARMv7)
+        run: |
+          cargo check -p bridge-core --target wasm32-unknown-unknown
+          cargo check -p bridge-core --target riscv64gc-unknown-linux-musl
+          cargo check -p bridge-core --target aarch64-unknown-linux-musl
+          cargo check -p bridge-core --target armv7-unknown-linux-musleabihf

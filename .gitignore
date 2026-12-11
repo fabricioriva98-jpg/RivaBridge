@@ -1,0 +1,14 @@
+/target/
+dist/
+node_modules/
+*.exe
+*.pdb
+*.db
+*.db-shm
+*.db-wal
+*.log
+.env
+.env.*
+!.env.example
+/prefixes/
+.cargo/config.toml

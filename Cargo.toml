@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/bridge-core", "crates/bridge-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+authors = ["Fabricio Riva <fabricioriva98@gmail.com>"]
+license = "MIT"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
