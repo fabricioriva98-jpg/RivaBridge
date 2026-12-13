@@ -1,5 +1,7 @@
 # RivaBridge
 
+> **Status: Concluído e arquivado (2026-12-13).** Este repositório foi encerrado em versão estável (`v0.3.0`) como prova de conceito e portfólio em Rust para inspeção binária multiplataforma, prefixos `compatdata`, runtime `wasmi` WASI e arquitetura OmniDrivers. Mantido público em modo somente leitura.
+
 Orquestrador **OmniBridge & OmniDrivers** multiplataforma e multilinguagem em Rust, projetado para rodar como ferramenta independente e integrado ao **RivaOS**.
 
 ## Etapas do Projeto
